@@ -1,0 +1,19 @@
+{
+  "protocol": "rgb2pol_stokes_256_green_common_v1",
+  "target": "released green-channel encoded polarization PNG",
+  "format": "densepol",
+  "aggregation": "macro mean over images",
+  "count": 200,
+  "size": 256,
+  "mask_threshold": 0.05,
+  "s1_psnr": 31.975924006932473,
+  "s1_ssim": 0.8833450631343936,
+  "s2_psnr": 31.496662670865643,
+  "s2_ssim": 0.873423763919647,
+  "dolp_mae": 0.044414235027506944,
+  "dolp_psnr": 25.475216326215936,
+  "dolp_ssim": 0.684108291920367,
+  "aolp_mae_deg": 19.68969864010811,
+  "avg_psnr": 31.736293338899053,
+  "avg_ssim": 0.8783844135270203
+}

@@ -1,0 +1,11 @@
+{
+  "tag": "authoritative-final val local_dolp_step10000 tile1024",
+  "count": 226,
+  "dolp_mask_threshold": 0.05,
+  "aolp_mae_deg": 22.61872379653222,
+  "aolp_masked_deg": 19.671303089741055,
+  "mask_fraction": 0.5894491327433627,
+  "dolp_mae": 0.04821336740397115,
+  "dolp_psnr": 23.46111371325028,
+  "dolp_ssim": 0.6734568615742976
+}

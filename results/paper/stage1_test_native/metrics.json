@@ -1,0 +1,11 @@
+{
+  "tag": "DensePol SD2.1 75k (test)",
+  "count": 200,
+  "dolp_mask_threshold": 0.05,
+  "aolp_mae_deg": 22.683698222637176,
+  "aolp_masked_deg": 20.075883351564407,
+  "mask_fraction": 0.5242034816000001,
+  "dolp_mae": 0.049076241198927166,
+  "dolp_psnr": 24.426212185047927,
+  "dolp_ssim": 0.5702850494294558
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "reference": "4",
+    "count": 200,
+    "aolp_mae_deg": 25.966725046634675,
+    "aolp_masked_own_deg": 23.207856395244598,
+    "aolp_masked_common_deg": 22.154364619255066,
+    "own_mask_fraction": 0.6279401567999999,
+    "dolp_mae": 0.05826615425758064,
+    "dolp_psnr": 23.002784491544535,
+    "dolp_ssim": 0.48493325155145484
+  },
+  {
+    "reference": "8",
+    "count": 200,
+    "aolp_mae_deg": 24.318928804397583,
+    "aolp_masked_own_deg": 21.468411170244217,
+    "aolp_masked_common_deg": 20.868678830862045,
+    "own_mask_fraction": 0.589502288,
+    "dolp_mae": 0.05307028840295971,
+    "dolp_psnr": 23.926725258688915,
+    "dolp_ssim": 0.573440063317602
+  },
+  {
+    "reference": "16",
+    "count": 200,
+    "aolp_mae_deg": 23.233101541996003,
+    "aolp_masked_own_deg": 20.415394365787506,
+    "aolp_masked_common_deg": 20.199425295591354,
+    "own_mask_fraction": 0.5660783136,
+    "dolp_mae": 0.0509900930384174,
+    "dolp_psnr": 24.36333475865651,
+    "dolp_ssim": 0.6345146948517395
+  },
+  {
+    "reference": "32",
+    "count": 200,
+    "aolp_mae_deg": 22.680159187316896,
+    "aolp_masked_own_deg": 19.830049562454224,
+    "aolp_masked_common_deg": 19.814929745197297,
+    "own_mask_fraction": 0.5536218496,
+    "dolp_mae": 0.05007385652512312,
+    "dolp_psnr": 24.568363195391203,
+    "dolp_ssim": 0.6741562990308697
+  },
+  {
+    "reference": "90even",
+    "count": 200,
+    "aolp_mae_deg": 22.193984179496766,
+    "aolp_masked_own_deg": 19.529743325710296,
+    "aolp_masked_common_deg": 19.55335733652115,
+    "own_mask_fraction": 0.5435150016,
+    "dolp_mae": 0.04945487517397851,
+    "dolp_psnr": 24.703544374002472,
+    "dolp_ssim": 0.7061930263019072
+  },
+  {
+    "reference": "90odd",
+    "count": 200,
+    "aolp_mae_deg": 22.260979350805282,
+    "aolp_masked_own_deg": 19.53762886285782,
+    "aolp_masked_common_deg": 19.53762886285782,
+    "own_mask_fraction": 0.5436025696,
+    "dolp_mae": 0.04947614140808582,
+    "dolp_psnr": 24.70245843257895,
+    "dolp_ssim": 0.7062567092270554
+  },
+  {
+    "reference": "180",
+    "count": 200,
+    "aolp_mae_deg": 22.683698222637176,
+    "aolp_masked_own_deg": 20.075883351564407,
+    "aolp_masked_common_deg": 20.035763952732086,
+    "own_mask_fraction": 0.5242034816000001,
+    "dolp_mae": 0.049076241198927166,
+    "dolp_psnr": 24.426212185047927,
+    "dolp_ssim": 0.5702850494294558
+  }
+]

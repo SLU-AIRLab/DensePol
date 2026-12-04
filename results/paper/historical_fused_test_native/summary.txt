@@ -1,0 +1,1 @@
+[DensePol SD2.1 75k + refiner (test)] n=200  AoLP MAE=22.68 deg (masked>0.05: 20.07 deg on 52.4% px)  |  DoLP MAE=0.0460  PSNR=24.98 dB  SSIM=0.6934

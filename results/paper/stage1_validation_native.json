@@ -1,0 +1,11 @@
+{
+  "tag": "grouped_final validation SD2.1 step75000 tile1024",
+  "count": 226,
+  "dolp_mask_threshold": 0.05,
+  "aolp_mae_deg": 22.61872384927969,
+  "aolp_masked_deg": 19.67130314143358,
+  "mask_fraction": 0.5894491327433627,
+  "dolp_mae": 0.05207693866099668,
+  "dolp_psnr": 22.833879811548698,
+  "dolp_ssim": 0.5316019914375506
+}

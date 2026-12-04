@@ -1,0 +1,8 @@
+{
+  "sample_id": "cleaned_0003",
+  "logical_split": "train",
+  "origin": "pool",
+  "group_id": "pool_pose_0002",
+  "rgb_sha256": "54fa83138d28088ecf9cdb6d23fb344cacdbce189c247f723414a9f31004d2d3",
+  "encoded_sha256": "4c7ed9da23e24f2628d06d0c562c5251662f8e362f5d051faf020a8ea1bc4569"
+}

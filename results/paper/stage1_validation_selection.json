@@ -1,0 +1,218 @@
+{
+  "selection_split": "val",
+  "selection_metric": "aolp_masked_deg",
+  "best_step": 75000,
+  "best_value": 19.67130314143358,
+  "candidates": [
+    {
+      "step": 7500,
+      "value": 20.507277159564264,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step7500 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.408236421315017,
+        "aolp_masked_deg": 20.507277159564264,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.056825511120424596,
+        "dolp_psnr": 22.243809467087715,
+        "dolp_ssim": 0.4858090639426484
+      }
+    },
+    {
+      "step": 10000,
+      "value": 20.455847790810914,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step10000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.320125149414604,
+        "aolp_masked_deg": 20.455847790810914,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.05611427567602523,
+        "dolp_psnr": 22.37923095856704,
+        "dolp_ssim": 0.49484503692126874
+      }
+    },
+    {
+      "step": 12500,
+      "value": 21.183931291630838,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step12500 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.796955030576317,
+        "aolp_masked_deg": 21.183931291630838,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.05669774157118745,
+        "dolp_psnr": 22.46200409268556,
+        "dolp_ssim": 0.5011637722846016
+      }
+    },
+    {
+      "step": 15000,
+      "value": 20.974705388060713,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step15000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.63602313003709,
+        "aolp_masked_deg": 20.974705388060713,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.055633751222187965,
+        "dolp_psnr": 22.46694243424763,
+        "dolp_ssim": 0.4985121879306159
+      }
+    },
+    {
+      "step": 20000,
+      "value": 20.413918693508723,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step20000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.31988742499225,
+        "aolp_masked_deg": 20.413918693508723,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.0539567459341699,
+        "dolp_psnr": 22.65965149072671,
+        "dolp_ssim": 0.5120940550437992
+      }
+    },
+    {
+      "step": 25000,
+      "value": 20.59752899461088,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step25000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.41615780370425,
+        "aolp_masked_deg": 20.59752899461088,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.054507737789731635,
+        "dolp_psnr": 22.570922264703356,
+        "dolp_ssim": 0.5148137737948849
+      }
+    },
+    {
+      "step": 30000,
+      "value": 20.395763544909723,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step30000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.14847624829385,
+        "aolp_masked_deg": 20.395763544909723,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.053807655637836564,
+        "dolp_psnr": 22.629933471420195,
+        "dolp_ssim": 0.5142284127531835
+      }
+    },
+    {
+      "step": 40000,
+      "value": 20.224653855889244,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step40000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.157718865217362,
+        "aolp_masked_deg": 20.224653855889244,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.05388340819214957,
+        "dolp_psnr": 22.663838668867648,
+        "dolp_ssim": 0.5178319708967557
+      }
+    },
+    {
+      "step": 50000,
+      "value": 20.06726610555058,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step50000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.66826083069354,
+        "aolp_masked_deg": 20.06726610555058,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.05164639175811832,
+        "dolp_psnr": 22.934559821727714,
+        "dolp_ssim": 0.5241198629042949
+      }
+    },
+    {
+      "step": 60000,
+      "value": 20.250890073523056,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step60000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 23.007328079865044,
+        "aolp_masked_deg": 20.250890073523056,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.051775590438329806,
+        "dolp_psnr": 22.892162258409428,
+        "dolp_ssim": 0.5317009952039926
+      }
+    },
+    {
+      "step": 75000,
+      "value": 19.67130314143358,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step75000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.61872384927969,
+        "aolp_masked_deg": 19.67130314143358,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.05207693866099668,
+        "dolp_psnr": 22.833879811548698,
+        "dolp_ssim": 0.5316019914375506
+      }
+    },
+    {
+      "step": 100000,
+      "value": 20.034547465037456,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step100000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.774993839517105,
+        "aolp_masked_deg": 20.034547465037456,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.05114351445396917,
+        "dolp_psnr": 23.012257605395646,
+        "dolp_ssim": 0.5369652788137608
+      }
+    },
+    {
+      "step": 125000,
+      "value": 20.03617595887817,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step125000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.810811166214734,
+        "aolp_masked_deg": 20.03617595887817,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.05180648291087915,
+        "dolp_psnr": 22.89361374669955,
+        "dolp_ssim": 0.5360279131568
+      }
+    },
+    {
+      "step": 150000,
+      "value": 19.91070706337954,
+      "metrics": {
+        "tag": "grouped_final validation SD2.1 step150000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.65679931851615,
+        "aolp_masked_deg": 19.91070706337954,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.051238552246869136,
+        "dolp_psnr": 22.97330205049694,
+        "dolp_ssim": 0.5378359339579231
+      }
+    }
+  ]
+}

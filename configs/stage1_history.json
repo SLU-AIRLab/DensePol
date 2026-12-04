@@ -1,0 +1,10 @@
+{
+  "description": "Four-stage continuation schedule of the original Stage I run, matching its recorded learning-rate resets",
+  "selected_step": 75000,
+  "phases": [
+    {"horizon": 1000, "stop": 1000, "milestones": "100,300,1000"},
+    {"horizon": 10000, "stop": 10000, "milestones": "2000,3000,5000,7500,10000"},
+    {"horizon": 30000, "stop": 30000, "milestones": "12500,15000,20000,25000,30000"},
+    {"horizon": 150000, "stop": 150000, "milestones": "40000,50000,60000,75000,100000,125000,150000"}
+  ]
+}

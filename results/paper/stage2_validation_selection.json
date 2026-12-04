@@ -1,0 +1,113 @@
+{
+  "selection_split": "val",
+  "selection_metric": "dolp_mae",
+  "best_step": 10000,
+  "best_value": 0.04821336740397115,
+  "candidates": [
+    {
+      "step": 500,
+      "value": 0.05107920379913618,
+      "metrics": {
+        "tag": "authoritative-final val local_dolp_step500 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.61872379653222,
+        "aolp_masked_deg": 19.671303089741055,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.05107920379913618,
+        "dolp_psnr": 22.981317254964054,
+        "dolp_ssim": 0.5760615287218896
+      }
+    },
+    {
+      "step": 1000,
+      "value": 0.049358635786426276,
+      "metrics": {
+        "tag": "authoritative-final val local_dolp_step1000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.61872379653222,
+        "aolp_masked_deg": 19.671303089741055,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.049358635786426276,
+        "dolp_psnr": 23.278692117367545,
+        "dolp_ssim": 0.6384963270244159
+      }
+    },
+    {
+      "step": 2000,
+      "value": 0.049025973894394344,
+      "metrics": {
+        "tag": "authoritative-final val local_dolp_step2000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.61872379653222,
+        "aolp_masked_deg": 19.671303089741055,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.049025973894394344,
+        "dolp_psnr": 23.325517719893103,
+        "dolp_ssim": 0.6490855361067429
+      }
+    },
+    {
+      "step": 3000,
+      "value": 0.04860845408031503,
+      "metrics": {
+        "tag": "authoritative-final val local_dolp_step3000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.61872379653222,
+        "aolp_masked_deg": 19.671303089741055,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.04860845408031503,
+        "dolp_psnr": 23.387557330928104,
+        "dolp_ssim": 0.6607593864035294
+      }
+    },
+    {
+      "step": 5000,
+      "value": 0.048405555254095685,
+      "metrics": {
+        "tag": "authoritative-final val local_dolp_step5000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.61872379653222,
+        "aolp_masked_deg": 19.671303089741055,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.048405555254095685,
+        "dolp_psnr": 23.436971451462334,
+        "dolp_ssim": 0.6700106269956821
+      }
+    },
+    {
+      "step": 7500,
+      "value": 0.04834053828587047,
+      "metrics": {
+        "tag": "authoritative-final val local_dolp_step7500 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.61872379653222,
+        "aolp_masked_deg": 19.671303089741055,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.04834053828587047,
+        "dolp_psnr": 23.438972312190884,
+        "dolp_ssim": 0.6701632772144661
+      }
+    },
+    {
+      "step": 10000,
+      "value": 0.04821336740397115,
+      "metrics": {
+        "tag": "authoritative-final val local_dolp_step10000 tile1024",
+        "count": 226,
+        "dolp_mask_threshold": 0.05,
+        "aolp_mae_deg": 22.61872379653222,
+        "aolp_masked_deg": 19.671303089741055,
+        "mask_fraction": 0.5894491327433627,
+        "dolp_mae": 0.04821336740397115,
+        "dolp_psnr": 23.46111371325028,
+        "dolp_ssim": 0.6734568615742976
+      }
+    }
+  ]
+}

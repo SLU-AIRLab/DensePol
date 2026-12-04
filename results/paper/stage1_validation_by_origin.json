@@ -1,0 +1,43 @@
+{
+  "evaluated_count": 226,
+  "manifest": "[original local path omitted]",
+  "origins": {
+    "additional": {
+      "aolp_mae_deg": 30.341339429219563,
+      "aolp_masked_deg": 28.039749336242675,
+      "count": 45,
+      "dolp_mae": 0.05224823310143418,
+      "dolp_psnr": 24.081499533348694,
+      "dolp_ssim": 0.5661798420077706,
+      "mask_fraction": 0.5033062684444444
+    },
+    "dome": {
+      "aolp_mae_deg": 27.500239549364363,
+      "aolp_masked_deg": 24.945010444096155,
+      "count": 70,
+      "dolp_mae": 0.051093962735363416,
+      "dolp_psnr": 22.09799502891741,
+      "dolp_ssim": 0.4640444907992641,
+      "mask_fraction": 0.58589408
+    },
+    "pool": {
+      "aolp_mae_deg": 15.927158296108246,
+      "aolp_masked_deg": 12.497925458131013,
+      "count": 108,
+      "dolp_mae": 0.05234531796088925,
+      "dolp_psnr": 22.871100512167594,
+      "dolp_ssim": 0.5593885200443564,
+      "mask_fraction": 0.6283206222222222
+    },
+    "synth": {
+      "aolp_mae_deg": 33.77381706237793,
+      "aolp_masked_deg": 29.333036422729492,
+      "count": 3,
+      "dolp_mae": 0.06278197218974431,
+      "dolp_psnr": 19.950283690331805,
+      "dolp_ssim": 0.5889608845992674,
+      "mask_fraction": 0.5651697066666665
+    }
+  },
+  "split": "val"
+}

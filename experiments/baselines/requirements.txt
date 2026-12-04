@@ -1,0 +1,5 @@
+-r ../../requirements.txt
+timm>=0.9,<1
+lpips>=0.1.4
+scipy>=1.10
+tqdm>=4

@@ -1,0 +1,27 @@
+{
+  "captures": 728,
+  "raw_frames": 131040,
+  "raw_frame_bytes": "not remeasured; see archived August inventory",
+  "source_counts": {
+    "run": 325,
+    "dome": 199,
+    "outdoor": 204
+  },
+  "dome_recorded_loop_seconds": {
+    "count": 199,
+    "min": 27.212186720222235,
+    "median": 27.228580063208938,
+    "mean": 27.251161721511625,
+    "max": 29.152711674571037
+  },
+  "timing_scope": "sum of recorded frame-loop intervals; excludes setup, homing, post-loop saving, polarizer removal and RGB acquisition",
+  "physical_exposure_angle": "not verified by host timing; sensor timestamps and encoder readback unavailable",
+  "run_and_outdoor_sweep_duration": "not logged; do not extrapolate dome timing to these captures",
+  "raw_validation": "frame indices; full decode and checksums require raw export",
+  "excluded": [
+    {
+      "capture_id": "0_LOL",
+      "reason": "historically incomplete 62-frame run; excluded"
+    }
+  ]
+}

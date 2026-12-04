@@ -1,0 +1,11 @@
+{
+  "tag": "DensePol SD2.1 75k + refiner (test)",
+  "count": 200,
+  "dolp_mask_threshold": 0.05,
+  "aolp_mae_deg": 22.676139838695526,
+  "aolp_masked_deg": 20.07329223036766,
+  "mask_fraction": 0.5242034816000001,
+  "dolp_mae": 0.04596229839604348,
+  "dolp_psnr": 24.97994795627861,
+  "dolp_ssim": 0.6933543623542948
+}

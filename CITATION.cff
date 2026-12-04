@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use DensePol, please cite the paper below."
+title: "DensePol: Dense-Angle Polarization Dataset for Learning-Based Polarimetric Vision"
+type: software
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/SLU-AIRLab/DensePol"
+authors:
+  - family-names: Sangani
+    given-names: Param
+  - family-names: Moori
+    given-names: Ahmad
+  - family-names: Blasch
+    given-names: Erik
+  - family-names: Seetharaman
+    given-names: Guna
+  - family-names: AliAkbarpour
+    given-names: Hadi
+identifiers:
+  - type: doi
+    value: "10.48550/arXiv.2609.09359"
+    description: "arXiv preprint"
+preferred-citation:
+  type: conference-paper
+  title: "DensePol: Dense-Angle Polarization Dataset for Learning-Based Polarimetric Vision"
+  authors:
+    - family-names: Sangani
+      given-names: Param
+    - family-names: Moori
+      given-names: Ahmad
+    - family-names: Blasch
+      given-names: Erik
+    - family-names: Seetharaman
+      given-names: Guna
+    - family-names: AliAkbarpour
+      given-names: Hadi
+  collection-title: "Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+  conference:
+    name: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+  year: 2027
+  url: "https://arxiv.org/abs/2609.09359"
