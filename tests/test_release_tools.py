@@ -22,6 +22,7 @@ recipe = module("recipe", ROOT / "tools/run_recipe.py")
 sys.path.insert(0, str(ROOT / "tools"))
 history_runner = module("history_runner", ROOT / "tools/train_stage1_history.py")
 raw = module("raw_export", ROOT / "tools/package_raw.py")
+pairs_tool = module("package_dataset", ROOT / "tools/package_dataset.py")
 
 
 class ReleaseToolsTest(unittest.TestCase):
@@ -84,6 +85,18 @@ class ReleaseToolsTest(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(data).hexdigest(), member["sha256"])
             self.assertEqual(record, raw.export_capture(capture, root / "out"))
 
+
+    def test_pair_archives_keep_pairs_whole_and_under_the_limit(self):
+        pairs = [(f"s{i:02d}", [300 + i, 700]) for i in range(40)]
+        limit, overhead = 8000, 2000
+        shards = pairs_tool.plan_shards(pairs, limit, overhead)
+        self.assertEqual([s for shard in shards for s in shard], [p[0] for p in pairs])
+        sizes = dict(pairs)
+        for shard in shards:
+            total = overhead + sum(pairs_tool.member_bytes(b) for s in shard for b in sizes[s])
+            self.assertLessEqual(total, limit)
+        with self.assertRaisesRegex(ValueError, "does not fit"):
+            pairs_tool.plan_shards([("big", [limit])], limit, overhead)
 
 if __name__ == "__main__":
     unittest.main()

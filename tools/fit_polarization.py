@@ -45,9 +45,10 @@ def main():
 
     if args.output.exists():
         parser.error("Output must be a new directory; frozen labels are never overwritten")
-    paths = sorted(args.raw_dir.glob("raw_*.png"))
-    if [int(p.stem.rsplit("_", 1)[1]) for p in paths] != list(range(180)):
-        parser.error("Expected exactly raw_000.png through raw_179.png")
+    # Raw captures name frames raw_000.png; the released sweep archives use 000.png.
+    paths = sorted(args.raw_dir.glob("raw_*.png")) or sorted(args.raw_dir.glob("[0-9][0-9][0-9].png"))
+    if [int(p.stem.rsplit("_", 1)[-1]) for p in paths] != list(range(180)):
+        parser.error("Expected 180 frames named raw_000.png ... raw_179.png or 000.png ... 179.png")
     if args.angles_csv:
         with args.angles_csv.open(newline="") as handle:
             rows = sorted(csv.DictReader(handle), key=lambda r: int(r["index"]))
