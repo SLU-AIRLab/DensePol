@@ -78,18 +78,20 @@ left-out frames.
 
 ## Full-resolution re-analysis
 
-`tools/fit_polarization.py` fits color Stokes coefficients to a raw sweep and
+`tools/fit_polarization.py` fits color Stokes coefficients to one sweep and
 exports them with per-channel residual RMSE and NRMSE and a green-channel
 encoded map. It accumulates the fit incrementally, so it never holds the full
 angular stack in memory. Single-channel raw frames need an explicit Bayer
 pattern:
 
 ```bash
-python tools/fit_polarization.py --raw-dir /path/to/capture/raw_frames \
-  --angles-csv /path/to/capture/angles.csv --bayer BG \
-  --output outputs/capture_fit
+python tools/fit_polarization.py --raw-dir cleaned_0006/frames \
+  --angles-csv cleaned_0006/angles.csv --bayer BG \
+  --output outputs/cleaned_0006_fit
 ```
 
-Outdoor captures have no angle logs and need `--nominal-index-angles`. The
+Here `cleaned_0006/` is one pair's folder from its sweep archive (see
+`DATASET.md`). Outdoor captures have no angle logs and need
+`--nominal-index-angles`; synthetic sweeps need `--grayscale`. The
 tool writes to a new output directory and never overwrites the released
 labels. Full-resolution residual maps for the whole dataset are not included.

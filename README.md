@@ -9,7 +9,7 @@ Param Sangani<sup>1</sup> &nbsp; Ahmad Moori<sup>1</sup> &nbsp; Erik Blasch<sup>
 <sup>1</sup>Saint Louis University &nbsp; <sup>2</sup>MOVEJ Analytics &nbsp; <sup>3</sup>U.S. Naval Research Laboratory
 
 [![Paper](https://img.shields.io/badge/arXiv-2609.09359-b31b1b.svg)](https://arxiv.org/abs/2609.09359)
-[![Dataset](https://img.shields.io/badge/Dataset-coming%20soon-lightgrey.svg)](#download)
+[![Dataset](https://img.shields.io/badge/Dataset-v1.0-blue.svg)](https://github.com/SLU-AIRLab/DensePol/releases/tag/dataset-v1.0)
 [![Weights](https://img.shields.io/badge/Weights-v1.0.0-blue.svg)](https://github.com/SLU-AIRLab/DensePol/releases/tag/v1.0.0)
 [![Code license: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
@@ -70,10 +70,8 @@ export BASE_MODEL=$PWD/stable-diffusion-2-1-base
 | Resource | Link |
 |---|---|
 | Paper | [arXiv:2609.09359](https://arxiv.org/abs/2609.09359) |
-| Dataset (2,018 pairs, about 11.7 GB) | Coming soon |
+| Dataset: 2,018 image pairs (about 11.7 GB) and their 180-angle sweeps (about 367 GB) | [GitHub release dataset-v1.0](https://github.com/SLU-AIRLab/DensePol/releases/tag/dataset-v1.0) |
 | Pretrained weights (Stage I and Stage II) | [GitHub release v1.0.0](https://github.com/SLU-AIRLab/DensePol/releases/tag/v1.0.0) |
-
-<!-- TODO: replace "Coming soon" above, and the grey Dataset badge at the top, with the real dataset URL. -->
 
 Put the downloads in these folders inside the repository:
 
@@ -96,6 +94,21 @@ for f in base_step075000.pt dolp_step010000.pt; do
   curl -L -o checkpoints/$f https://github.com/SLU-AIRLab/DensePol/releases/download/v1.0.0/$f
 done
 ```
+
+To fetch the image pairs (training and evaluation do not need the sweeps):
+
+```bash
+mkdir -p data/downloads data/processed
+cd data/downloads
+base=https://github.com/SLU-AIRLab/DensePol/releases/download/dataset-v1.0
+curl -LO $base/SHA256SUMS
+for f in $(awk '{print $2}' SHA256SUMS | grep '^densepol-pairs-.*\.tar$'); do curl -LO $base/$f; done
+sha256sum -c --ignore-missing SHA256SUMS
+for f in densepol-pairs-*.tar; do tar -xf $f -C ../processed; done
+cd ../..
+```
+
+The [release notes](https://github.com/SLU-AIRLab/DensePol/releases/tag/dataset-v1.0) explain how to get the sweeps.
 
 ## Quick start
 

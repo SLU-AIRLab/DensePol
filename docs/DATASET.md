@@ -70,10 +70,41 @@ scenes, the delay between the sweep and the RGB image was not recorded, and
 there are no recorded criteria for rejecting captures because of lighting
 changes. See `ACQUISITION.md` for details.
 
-## Raw data
+## Synthetic scenes
 
-The raw 180-frame stacks are indexed separately in `manifests/`, with angle,
-timing and pose metadata where it exists. Outdoor stacks keep their frame
-order but have no angle or configuration logs.
+The 30 synthetic pairs were rendered with the polarized spectral mode of
+Mitsuba 3. Their objects use a mix of Mitsuba's analytic materials and
+measured polarimetric materials from the
+[KAIST pBRDF dataset](http://vclab.kaist.ac.kr/siggraph2020/pbrdfdataset/kaistdataset.html)
+(Baek et al., SIGGRAPH 2020). The 3D models and environment maps are from
+[Poly Haven](https://polyhaven.com) (CC0) or are procedural. If you use the
+synthetic pairs, please also cite the KAIST dataset:
+
+```bibtex
+@article{PolarimetricBRDF:SIG:2020,
+  author  = {Seung-Hwan Baek and Tizian Zeltner and Hyun Jin Ku and
+             Inseung Hwang and Xin Tong and Wenzel Jakob and Min H. Kim},
+  title   = {Image-Based Acquisition and Modeling of Polarimetric Reflectance},
+  journal = {ACM Transactions on Graphics (Proc. SIGGRAPH 2020)},
+  year    = {2020}
+}
+```
+
+## Sweeps and raw data
+
+The dataset release includes the 180-angle sweep behind every pair, one
+archive per capture (`densepol-sweeps-<split>-<capture>.tar`, about 367 GB in
+all). A pair's frames are the raw Bayer frames (BG pattern) cropped to its
+1250×1250 region without resampling. Synthetic frames are 16-bit linear
+intensity. Outdoor and synthetic sweeps have no angle log, so frame *i* is
+taken to be at *i* degrees.
+
+`tools/fit_polarization.py` fits Stokes parameters to a sweep. The refit
+matches the released targets exactly at green sensor pixels. At red and blue
+pixels, where green has to be interpolated, the original labels used a
+different interpolation than OpenCV, so the values there differ.
+
+The full 2500×2500 raw captures are indexed in `manifests/`, with angle,
+timing and pose metadata where it exists.
 
 Download links for the dataset and weights are in the main README.
