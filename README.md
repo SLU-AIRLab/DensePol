@@ -8,6 +8,7 @@ Param Sangani<sup>1</sup> &nbsp; Ahmad Moori<sup>1</sup> &nbsp; Erik Blasch<sup>
 
 <sup>1</sup>Saint Louis University &nbsp; <sup>2</sup>MOVEJ Analytics &nbsp; <sup>3</sup>U.S. Naval Research Laboratory
 
+[![Project page](https://img.shields.io/badge/Project-Page-2ea44f.svg)](https://slu-airlab.github.io/DensePol/)
 [![Paper](https://img.shields.io/badge/arXiv-2609.09359-b31b1b.svg)](https://arxiv.org/abs/2609.09359)
 [![Dataset](https://img.shields.io/badge/Dataset-v1.0-blue.svg)](https://github.com/SLU-AIRLab/DensePol/releases/tag/dataset-v1.0)
 [![Weights](https://img.shields.io/badge/Weights-v1.0.0-blue.svg)](https://github.com/SLU-AIRLab/DensePol/releases/tag/v1.0.0)
