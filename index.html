@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DensePol: Dense-Angle Polarization Dataset for Learning-Based Polarimetric Vision</title>
+  <meta name="description" content="DensePol pairs 2,018 RGB images with polarization measured at 180 polarizer angles, one per degree. WACV 2027.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DensePol: Dense-Angle Polarization Dataset for Learning-Based Polarimetric Vision">
+  <meta property="og:description" content="2,018 RGB and polarization pairs with references fitted from 180 polarizer angles, plus a one-step diffusion model that predicts DoLP and AoLP from a single RGB image. WACV 2027.">
+  <meta property="og:url" content="https://slu-airlab.github.io/DensePol/">
+  <meta property="og:image" content="https://slu-airlab.github.io/DensePol/static/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="citation_title" content="DensePol: Dense-Angle Polarization Dataset for Learning-Based Polarimetric Vision">
+  <meta name="citation_author" content="Sangani, Param">
+  <meta name="citation_author" content="Moori, Ahmad">
+  <meta name="citation_author" content="Blasch, Erik">
+  <meta name="citation_author" content="Seetharaman, Guna">
+  <meta name="citation_author" content="AliAkbarpour, Hadi">
+  <meta name="citation_conference_title" content="IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_arxiv_id" content="2609.09359">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.09359">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e0484f'/%3E%3Cstop offset='.5' stop-color='%2346b37a'/%3E%3Cstop offset='1' stop-color='%234f63d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cline x1='6' y1='26' x2='26' y2='6' stroke='%2314161a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css?v=9">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="#top">DensePol</a>
+    <nav class="toplinks" aria-label="Sections">
+      <a href="#viewer">Viewer</a>
+      <a href="#edges">DoFP edges</a>
+      <a href="#why">Why 180 angles</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#start">Get started</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="top">
+    <p class="venue">WACV 2027 <span aria-hidden="true">&middot;</span> Evaluation &amp; Dataset Track</p>
+    <h1 class="title" aria-label="DensePol"><span class="title-dense" aria-hidden="true">Dense</span><span class="title-pol" data-text="Pol" aria-hidden="true">Pol</span></h1>
+    <p class="subtitle">Dense-Angle Polarization Dataset for Learning-Based Polarimetric Vision</p>
+    <div class="hue-rule" aria-hidden="true"></div>
+
+    <ul class="authors">
+      <li><a href="https://www.param.website">Param Sangani</a><sup>1</sup></li>
+      <li>Ahmad Moori<sup>1</sup></li>
+      <li>Erik Blasch<sup>2</sup></li>
+      <li>Guna Seetharaman<sup>3</sup></li>
+      <li>Hadi AliAkbarpour<sup>1</sup></li>
+    </ul>
+    <ul class="affiliations">
+      <li><sup>1</sup>Saint Louis University</li>
+      <li><sup>2</sup>MOVEJ Analytics</li>
+      <li><sup>3</sup>U.S. Naval Research Laboratory</li>
+    </ul>
+
+    <div class="buttons">
+      <a class="btn" href="https://arxiv.org/abs/2609.09359">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Paper
+      </a>
+      <a class="btn" href="https://arxiv.org/pdf/2609.09359">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF
+      </a>
+      <a class="btn" href="https://github.com/SLU-AIRLab/DensePol">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        Code
+      </a>
+      <a class="btn" href="https://github.com/SLU-AIRLab/DensePol/releases/tag/dataset-v1.0">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Dataset
+      </a>
+      <a class="btn" href="https://github.com/SLU-AIRLab/DensePol/releases/tag/v1.0.0">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Weights
+      </a>
+      <a class="btn btn-ghost" href="#citation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        BibTeX
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================== TEASER ============================== -->
+  <section class="wrap teaser">
+    <figure class="fig">
+      <a href="static/images/teaser.jpg"><img src="static/images/teaser.jpg" width="1800" height="1342" alt="The DensePol capture rig: an RGB camera behind a motorized rotating polarizer. It records 180 full-resolution views from 0 to 179 degrees. These are fitted into dense DoLP and AoLP maps, shown next to the polarizer-free RGB image of a small gold statue."></a>
+      <figcaption>A motorized polarizer captures 180 full-resolution views at 1&deg; steps. The views are fitted into dense DoLP and AoLP references. The polarizer is then removed to take a separate RGB photo of the same scene.</figcaption>
+    </figure>
+
+    <dl class="stats">
+      <div><dt>2,018</dt><dd>RGB and polarization image pairs</dd></div>
+      <div><dt>180</dt><dd>polarizer angles per capture, 1&deg; apart</dd></div>
+      <div><dt>1250&thinsp;&times;&thinsp;1250</dt><dd>pixels in every released pair</dd></div>
+      <div><dt>13.36&deg; &rarr; 2.21&deg;</dt><dd>AoLP deviation going from 4 to 90 angles</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============================== ABSTRACT ============================== -->
+  <section class="band">
+    <div class="wrap narrow">
+      <h2>Abstract</h2>
+      <p class="abstract">Polarimetric vision is gaining increasing attention because it provides physical cues about scene shape, material, and reflection that are difficult to recover from RGB alone. Recent work has therefore explored predicting polarization directly from conventional RGB images; however, the fidelity of these methods strongly depends on the polarization supervision used for training. Most existing datasets rely on Division-of-Focal-Plane (DoFP) cameras with four spatially interleaved analyzer orientations, which provide limited angular redundancy and introduce interpolation and instantaneous-field-of-view errors. We introduce DensePol, a high-redundancy RGB&ndash;polarization dataset based on Division-of-Time (DoT) acquisition, capturing 180 full-resolution analyzer orientations at 1&deg; intervals. DensePol contains 2,018 paired RGB&ndash;polarization images with the angular measurements and fitting residuals retained. Dense angular sampling substantially improves polarization stability, reducing AoLP deviation from 13.36&deg; to 2.21&deg;. We further introduce a deterministic diffusion-based RGB-to-polarization framework with cyclic AoLP representation and a local DoLP refiner. Experiments demonstrate improved polarization prediction and downstream surface-normal estimation.</p>
+    </div>
+  </section>
+
+  <!-- ============================== VIEWER ============================== -->
+  <section class="wrap" id="viewer">
+    <h2>Rotate the polarizer</h2>
+    <p class="lead">Drag the slider to turn a virtual polarizer in front of a DensePol scene. The glossy rims on the ball and the edge of the cup change the most, because light reflected off them is strongly polarized (<a class="cite" href="https://doi.org/10.1016/S0262-8856(96)01123-7">Wolff, 1997</a>). Click or tap the image to plot how one pixel's brightness follows the polarizer angle.</p>
+
+    <div class="viewer" data-rgb="static/images/viewer/rgb.jpg" data-encoded="static/images/viewer/encoded.png">
+      <div class="viewer-stage">
+        <canvas width="900" height="900" aria-label="DensePol sample scene, rendered as seen through a polarizer at the selected angle"></canvas>
+        <span class="probe" aria-hidden="true"></span>
+        <p class="viewer-status" role="status">Loading the sample&hellip;</p>
+        <noscript><p class="viewer-status">The viewer needs JavaScript.</p></noscript>
+      </div>
+
+      <div class="viewer-panel">
+        <div class="modes" role="group" aria-label="What to show">
+          <button type="button" data-mode="polarizer" aria-pressed="true">Polarizer</button>
+          <button type="button" data-mode="dolp" aria-pressed="false">DoLP</button>
+          <button type="button" data-mode="aolp" aria-pressed="false">AoLP</button>
+          <button type="button" data-mode="rgb" aria-pressed="false">RGB</button>
+        </div>
+
+        <div class="dial-row">
+          <svg class="dial" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21.5" class="dial-ring"/>
+            <g class="dial-ticks"></g>
+            <g class="dial-axis"><line x1="9" y1="24" x2="39" y2="24"/><circle cx="24" cy="24" r="2.2"/></g>
+          </svg>
+          <div class="dial-text">
+            <label for="theta">Polarizer angle</label>
+            <output id="theta-out" for="theta">0&deg;</output>
+          </div>
+          <button type="button" class="play" data-playing="true" aria-label="Pause the sweep">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+        </div>
+        <input type="range" id="theta" min="0" max="179" step="1" value="0">
+        <div class="ticks" aria-hidden="true"><span>0&deg;</span><span>45&deg;</span><span>90&deg;</span><span>135&deg;</span><span>179&deg;</span></div>
+
+        <label class="boost"><input type="checkbox" id="boost" checked> Exaggerate the effect 4&times;</label>
+
+        <div class="legend" data-for="dolp" hidden>
+          <span class="bar bar-dolp"></span>
+          <span class="legend-ends"><span>DoLP 0</span><span>0.35+</span></span>
+        </div>
+        <div class="legend" data-for="aolp" hidden>
+          <span class="bar bar-aolp"></span>
+          <span class="legend-ends"><span>AoLP 0&deg;</span><span>180&deg;</span></span>
+          <span class="legend-note">Gray where DoLP is below 0.05.</span>
+        </div>
+
+        <figure class="curve">
+          <svg viewBox="0 0 320 150" role="img" aria-labelledby="curve-cap">
+            <g class="curve-grid"></g>
+            <path class="curve-line" d=""/>
+            <line class="curve-now" x1="0" y1="0" x2="0" y2="0"/>
+            <circle class="curve-dot" r="4.5" cx="0" cy="0"/>
+          </svg>
+          <figcaption id="curve-cap"><strong class="px-readout">Pick a pixel</strong><span>Brightness of the selected pixel against polarizer angle, relative to its average. The curve is never exaggerated.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <p class="note">Computed in your browser from one released image pair from the training split. Each pixel's brightness is the polarizer-free RGB value scaled by 1 + DoLP &middot; cos(2(&theta; &minus; AoLP)), using the maps fitted from its 180 captured angles. Exposure is doubled to make up for the light a real polarizer blocks. Most of this scene is only weakly polarized, so the exaggeration setting boosts weak DoLP about fourfold to make the change easier to see.</p>
+  </section>
+
+  <!-- ============================== DOFP EDGES ============================== -->
+  <section class="wrap" id="edges">
+      <h2>Edges fool a DoFP camera</h2>
+      <div class="prose wide-prose">
+        <p>Most polarization datasets come from Division of Focal Plane (DoFP) cameras. Each pixel sits behind one of four tiny polarizers at 0&deg;, 45&deg;, 90&deg; or 135&deg;, so the camera reads the four angles at four different pixels. The angles a pixel misses are filled in from its neighbors (<a class="cite" href="https://doi.org/10.1364/OE.24.020799">Zhang et al., 2016</a>).</p>
+        <p>At the edge of an object, some of those neighbors see the bright object and others see the dark background. The fit cannot tell a jump in brightness from a change in polarization, so it reports strong polarization that is not there. This is known as the instantaneous field of view (IFOV) error (<a class="cite" href="https://doi.org/10.1364/OE.17.009112">Ratliff et al., 2009</a>). When such maps are used as training labels, the error can become part of what an RGB-to-polarization model learns. Division of Time (DoT) cameras read every angle at the same pixel, one frame after another, so for a static scene an edge stays clean (<a class="cite" href="https://doi.org/10.1364/AO.45.005453">Tyo et al., 2006</a>).</p>
+      </div>
+
+      <figure class="edge" id="edge">
+        <div class="sweep-head">
+          <ul class="sweep-key" aria-hidden="true">
+            <li><i class="k-hue"></i>color shows the reported angle of polarization</li>
+            <li><i class="k-dark"></i>gray means no polarization found</li>
+          </ul>
+          <button type="button" class="play edge-play" data-playing="true" aria-label="Pause the animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+        </div>
+        <div class="edge-grid">
+          <div class="edge-panel">
+            <h3>Scene</h3>
+            <canvas data-view="scene" role="img" aria-label="A bright disk on a dark background, drawn as a grid of sensor pixels, with one 2 by 2 block outlined on its right edge."></canvas>
+            <p class="readout"><strong>0.00</strong>true DoLP everywhere</p>
+          </div>
+          <div class="edge-panel">
+            <h3>Inside one DoFP block</h3>
+            <svg class="edge-zoom" viewBox="0 0 200 196" role="img" aria-label="The outlined block magnified. Its four pixels sit behind polarizers at 90, 45, 135 and 0 degrees. Bars show each pixel's reading and a fitted curve through them."></svg>
+            <p class="readout"><strong data-read="block">&nbsp;</strong>DoLP fitted from these four pixels</p>
+          </div>
+          <div class="edge-panel">
+            <h3>Division of Focal Plane (DoFP)</h3>
+            <canvas data-view="dofp" role="img" aria-label="DoFP result: a ring of strong false polarization in rainbow colors along the whole edge of the disk."></canvas>
+            <p class="readout"><strong data-read="dofp">&nbsp;</strong>highest false DoLP</p>
+          </div>
+          <div class="edge-panel ours">
+            <h3>Division of Time (DoT)</h3>
+            <canvas data-view="dot" role="img" aria-label="DoT result: the disk stays gray, with no false polarization at its edge."></canvas>
+            <p class="readout"><strong data-read="dot">&nbsp;</strong>highest false DoLP</p>
+          </div>
+        </div>
+        <figcaption>A simulated bright disk with no polarization at all, seen by a 24 by 24 pixel sensor with the same small noise in both cameras. The DoFP result fills in each pixel's missing angles from its neighbors, then fits polarization as usual. Each frame is a separate still capture with the edge at a slightly different place on the pixel grid. Click any panel to inspect a different block.</figcaption>
+      </figure>
+  </section>
+
+  <!-- ============================== WHY 180 ============================== -->
+  <section class="band" id="why">
+    <div class="wrap">
+      <h2>Why 180 angles?</h2>
+      <div class="prose wide-prose">
+        <p>Edges are one problem. The other is how few angles get measured. Almost every existing dataset uses four, whether from a DoFP camera or from a DoT camera that stops at four, as the <a href="#compare">dataset comparison</a> below shows. Four angles are just enough to fit the ideal model of linear polarization (<a class="cite" href="https://doi.org/10.1364/AO.45.005453">Tyo et al., 2006</a>). That leaves one consistency check, which can flag some problems but cannot tell which reading went wrong.</p>
+        <p>DensePol also uses DoT capture, but it turns the polarizer through 180 angles, one degree apart, with a full-resolution frame at each. Each pixel gets a fit with 177 spare measurements. Under independent noise, the variance of the fit drops 45 times compared with four angles. Angular structure that the ideal model does not describe lands in the residual, where it can be inspected, instead of leaking into the labels.</p>
+      </div>
+
+      <figure class="sweep" id="sweep">
+        <div class="sweep-head">
+          <ul class="sweep-key" aria-hidden="true">
+            <li><i class="k-dots"><b></b><b></b><b></b></i>measured angles</li>
+            <li><i class="k-true"></i>true response</li>
+            <li><i class="k-fit"></i>fitted curve</li>
+            <li><i class="k-est"></i>latest AoLP estimate</li>
+          </ul>
+          <button type="button" class="play sweep-play" data-playing="true" aria-label="Pause the animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+        </div>
+        <div class="lane" data-kind="dofp">
+          <div class="lane-text">
+            <h3>Division of Focal Plane (DoFP)</h3>
+            <p>One shot. Each pixel sees one of four angles, and the other three are filled in from its neighbors.</p>
+          </div>
+          <svg class="mech" viewBox="0 0 120 136" aria-hidden="true"></svg>
+          <svg class="plot" viewBox="0 0 360 160" aria-hidden="true"></svg>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 170 104" aria-hidden="true"></svg>
+            <p class="readout"><strong>&nbsp;</strong>typical AoLP error</p>
+          </div>
+        </div>
+        <div class="lane" data-kind="dot4">
+          <div class="lane-text">
+            <h3>Division of Time (DoT), 4 angles</h3>
+            <p>A polarizer turns to four angles with one full-resolution frame at each. That leaves one spare measurement.</p>
+          </div>
+          <svg class="mech" viewBox="0 0 120 136" aria-hidden="true"></svg>
+          <svg class="plot" viewBox="0 0 360 160" aria-hidden="true"></svg>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 170 104" aria-hidden="true"></svg>
+            <p class="readout"><strong>&nbsp;</strong>typical AoLP error</p>
+          </div>
+        </div>
+        <div class="lane ours" data-kind="dense">
+          <div class="lane-text">
+            <h3>DensePol: DoT with 180 angles</h3>
+            <p>One full-resolution frame every degree. The fit has 177 spare measurements.</p>
+          </div>
+          <svg class="mech" viewBox="0 0 120 136" aria-hidden="true"></svg>
+          <svg class="plot" viewBox="0 0 360 160" aria-hidden="true"></svg>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 170 104" aria-hidden="true"></svg>
+            <p class="readout"><strong>&nbsp;</strong>typical AoLP error</p>
+          </div>
+        </div>
+        <figcaption>A simulated pixel with DoLP 0.3 and AoLP 60&deg;, measured with the same level of random noise in every row. Each sweep adds one AoLP estimate to the dial, and the number under it is the typical error over recent sweeps. The DoFP row also adds small differences between the four neighboring pixels. Time is compressed here, since a real DensePol sweep takes about 27 seconds.</figcaption>
+      </figure>
+      <figure class="fig fig-wide fig-md">
+        <a href="static/images/convergence.svg"><img src="static/images/convergence.svg" width="1400" height="606" loading="lazy" alt="Three line plots against the number of analyzer angles, from 4 to 180. DoLP and AoLP deviation from the 180-view fit fall steadily as angles increase, and so does the disagreement between two fits that share no frames. Held-out intensity error also falls and levels off near the 179-view leave-one-out value."></a>
+        <figcaption>Refitting each sweep with fewer angles shows how far a sparse reference drifts. (a, b) Deviation of an N-angle fit from the 180-angle fit in blue, and between two N-angle fits that share no frames in red. (c) Error when predicting the frames left out of the fit.</figcaption>
+      </figure>
+
+      <div class="callouts">
+        <p><strong>13.36&deg; &rarr; 2.21&deg;</strong> AoLP deviation from the 180-angle reference, using 4 angles versus 90.</p>
+        <p><strong>18.54&deg; &rarr; 4.41&deg;</strong> AoLP disagreement between two fits that share no frames, at 4 angles versus 90.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== DATASET ============================== -->
+  <section class="wrap" id="dataset">
+    <h2>The dataset</h2>
+    <div class="split split-top">
+      <div class="prose">
+        <p>Each scene is captured by an <a href="https://www.ids-imaging.us/store_us/u3-3990se-rev-1-2.html">IDS U3-3990SE-C-HQ</a> color camera behind a linear polarizer on a <a href="https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=12829">Thorlabs ELL14</a> motorized mount. A full sweep of 180 frames takes about 27 seconds.</p>
+        <p>After the sweep, the polarizer comes off and the camera takes one more photo from the same position. The RGB input is therefore a real polarizer-free image. It is never an average of the polarized frames.</p>
+        <p>Each 2500&thinsp;&times;&thinsp;2500 capture is cut into four 1250&thinsp;&times;&thinsp;1250 quadrants. Each capture group stays inside one split, and the objects in validation and test never appear in training. We also checked the split for leaks with image hashes and DINOv2 features (<a class="cite" href="https://arxiv.org/abs/2304.07193">Oquab et al., 2024</a>). The release keeps the full angular stacks and fit residuals alongside the derived maps.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Image pairs per subset and split</caption>
+          <thead><tr><th scope="col">Subset</th><th scope="col">Train</th><th scope="col">Val</th><th scope="col">Test</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tabletop scenes</th><td>830</td><td>108</td><td>93</td><td>1,031</td></tr>
+            <tr><th scope="row">Multi-pose objects</th><td>608</td><td>70</td><td>75</td><td>753</td></tr>
+            <tr><th scope="row">Outdoor</th><td>130</td><td>45</td><td>29</td><td>204</td></tr>
+            <tr><th scope="row">Synthetic (<a class="cite" href="https://mitsuba-renderer.org">Mitsuba 3</a>)</th><td>24</td><td>3</td><td>3</td><td>30</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>1,592</td><td>226</td><td>200</td><td>2,018</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <figure class="fig fig-wide fig-lg">
+      <a href="static/images/gallery.jpg"><img src="static/images/gallery.jpg" width="1800" height="1325" loading="lazy" alt="Four examples, one per source: soda cans on a keyboard, a held-out object, a dumpster against a brick wall outdoors and a synthetic scene. Each shows the RGB input above its reference AoLP and DoLP maps."></a>
+      <figcaption>One example from each source, with its polarizer-free RGB and the AoLP and DoLP references fitted from 180 angles. AoLP is gray where DoLP is below 0.05, and DoLP is shown from 0 to 0.35.</figcaption>
+    </figure>
+
+    <h3 id="compare">Compared with other color&ndash;polarization datasets</h3>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col">Dataset</th><th scope="col">Samples</th><th scope="col">Resolution</th><th scope="col">Acquisition</th><th scope="col">Angles</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a class="cite" href="https://doi.org/10.1109/ICIP40778.2020.9191085">Morimatsu et al.</a></th><td>40</td><td>1024&times;768</td><td>DoT</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://doi.org/10.2312/vmv.20191325">Qiu et al.</a></th><td>40</td><td>1024&times;1024</td><td>DoT</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/1912.07308">Wen et al.</a></th><td>50</td><td>540&times;720</td><td>DoT</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://doi.org/10.1364/OE.494836">Sparse-PDM</a></th><td>300</td><td>2448&times;2048</td><td>DoT/DoFP</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2209.13106">Kurita et al.</a></th><td>1,049</td><td>5.0/20.0 MP</td><td>DoFP/DoT</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2311.17396">Jeon et al.</a></th><td>2,022</td><td>1900&times;2100</td><td>DoFP</td><td>4/8</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2503.18055">PolaRGB</a></th><td>6,500</td><td>1224&times;1024</td><td>DoFP</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2504.07758">PIDSR</a></th><td>138</td><td>&le;2048&times;2448</td><td>DoT</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2509.10098">Abdul Rahman et al.</a></th><td>120</td><td>1024&times;768</td><td>DoT</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2503.18705">PolarNS</a></th><td>244</td><td>2448&times;2048</td><td>DoFP</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2503.18705">PolarBurstSR</a></th><td>160</td><td>2448&times;2048</td><td>DoFP</td><td>4</td></tr>
+          <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2507.17268">PolarAnything</a></th><td>1,148</td><td>1224&times;1024</td><td>DoFP</td><td>4</td></tr>
+        </tbody>
+        <tfoot><tr class="ours"><th scope="row">DensePol (ours)</th><td>2,018</td><td>1250&times;1250</td><td>DoT</td><td>180</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================== METHOD ============================== -->
+  <section class="band" id="method">
+    <div class="wrap">
+      <h2>Predicting polarization from one RGB image</h2>
+      <p class="lead">We also train a model that maps a single RGB photo to DoLP and AoLP. AoLP is predicted as the pair (cos&nbsp;2&phi;, sin&nbsp;2&phi;), so 0&deg; and 180&deg; meet smoothly with no jump between them.</p>
+
+      <figure class="fig fig-wide">
+        <a href="static/images/architecture.png"><img src="static/images/architecture.png" width="2232" height="744" loading="lazy" alt="Stage I architecture. An RGB image is encoded by a VAE, passed once through a trainable Stable Diffusion U-Net and decoded into an encoded polarization map. During training, timestep-conditioned adapters align the U-Net's features with a frozen expert U-Net that sees noisy latents."></a>
+      </figure>
+      <div class="stage">
+        <h3><span class="tag">Stage I</span> One-step diffusion predictor</h3>
+        <p>Stage I fine-tunes Stable Diffusion 2.1 (<a class="cite" href="https://arxiv.org/abs/2112.10752">Rombach et al., 2022</a>) to predict the encoded polarization map in a single forward pass, with no iterative denoising. During training, a frozen copy of SD2.1 sees noisy versions of the input. Timestep-conditioned adapters pull the student's features toward the frozen model's features at several noise levels, following the alignment idea of D&sup3;-Predictor (<a class="cite" href="https://arxiv.org/abs/2512.07062">Xia et al., 2025</a>). Only the student is kept at inference. Images of any size are processed in overlapping 1024&thinsp;&times;&thinsp;1024 tiles.</p>
+      </div>
+
+      <div class="split split-center">
+        <figure class="fig">
+          <a href="static/images/stage2.png"><img src="static/images/stage2.png" width="1400" height="519" loading="lazy" alt="Stage II refiner. The RGB image and the Stage I encoded prediction are concatenated, passed through a convolution and dilated residual blocks, and split into a sigmoid gate and a tanh residual. Their product is added to the Stage I DoLP to give the improved DoLP."></a>
+        </figure>
+        <div class="stage">
+          <h3><span class="tag">Stage II</span> Local DoLP refiner</h3>
+          <p>Stage II is a small full-resolution network with 0.12M parameters. It reads the RGB image together with the Stage I output and predicts a gated correction to DoLP. AoLP passes through untouched, so the refiner can sharpen DoLP without rotating any angles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RESULTS ============================== -->
+  <section class="wrap" id="results">
+    <h2>Results</h2>
+    <div class="split split-top">
+      <div class="prose">
+        <p>We retrained every baseline on the DensePol training split and picked checkpoints on validation only. The feed-forward baselines follow the protocol of <a class="cite" href="https://arxiv.org/abs/2505.13050">Lin et al. (2025)</a>. On the 200 test images, DensePol reaches 19.71&deg; AoLP error. The best feed-forward baseline, Restormer (<a class="cite" href="https://arxiv.org/abs/2111.09881">Zamir et al., 2022</a>), reaches 30.86&deg;.</p>
+        <p>GenPolar (<a class="cite" href="https://arxiv.org/abs/2607.21239">Luo et al., 2026</a>) receives the fitted S<sub>0</sub> from the polarization sweep as input, which DensePol never sees. It still lands at 33.49&deg;, and DensePol's DoLP PSNR is 4.81&nbsp;dB higher.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="results">
+          <caption>RGB to polarization on the DensePol test set</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">PSNR&nbsp;&uarr;</th><th scope="col">SSIM&nbsp;&uarr;</th><th scope="col">AoLP&nbsp;&darr;</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2111.09881">Restormer</a></th><td>22.64</td><td>0.543</td><td>30.86&deg;</td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2106.03106">Uformer-T</a></th><td>22.20</td><td>0.511</td><td>31.48&deg;</td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2111.06377">MAE ViT-L</a></th><td>22.25</td><td>0.509</td><td>33.20&deg;</td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2507.17268">PolarAnything</a></th><td>18.35</td><td>0.214</td><td>44.43&deg;</td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2607.21239">GenPolar</a></th><td>20.43</td><td>0.458</td><td>33.49&deg;</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="ours"><th scope="row">DensePol, Stage I</th><td>25.24</td><td>0.618</td><td>19.71&deg;</td></tr>
+            <tr class="ours best"><th scope="row">DensePol, Stage I + II</th><td>25.48</td><td>0.684</td><td>19.69&deg;</td></tr>
+          </tfoot>
+        </table>
+        <p class="table-note">PSNR and SSIM are for DoLP. All rows use one evaluator at 256&thinsp;&times;&thinsp;256. Stage II changes only DoLP, and the 0.02&deg; AoLP difference comes from resizing.</p>
+      </div>
+    </div>
+
+    <figure class="fig fig-wide">
+      <a href="static/images/qualitative.jpg"><img src="static/images/qualitative.jpg" width="2200" height="871" loading="lazy" alt="Qualitative comparison on three test scenes: a red toy boat, a necklace with a white flower, and scissors. DoLP and AoLP from PolarAnything and GenPolar are noisy or blotchy. DensePol's maps closely match the ground truth."></a>
+      <figcaption>Test scenes with retrained baselines. DoLP is shown in grayscale from 0 to 1 and AoLP on a cyclic scale from 0&deg; to 180&deg;. GT is the 180-angle reference.</figcaption>
+    </figure>
+
+    <h3>Stage II sharpens DoLP</h3>
+    <figure class="fig fig-wide fig-lg">
+      <a href="static/images/refinement.jpg"><img src="static/images/refinement.jpg" width="1800" height="1035" loading="lazy" alt="Two validation examples, a tabletop box edge and a multi-pose object, showing RGB, DoLP ground truth, Stage I DoLP and Stage II DoLP. Stage II lowers DoLP error from 0.0986 to 0.0733 and from 0.0499 to 0.0350."></a>
+      <figcaption>Across all 226 validation images, Stage II lowers DoLP MAE from 0.0521 to 0.0482 and raises SSIM from 0.532 to 0.673. These two rows show the largest gain within each source.</figcaption>
+    </figure>
+
+    <h3>Predicted polarization carries shape cues</h3>
+    <div class="split split-top">
+      <div class="prose">
+        <p>We feed each method's output into one frozen surface-normal network trained on the DeepSfP dataset (<a class="cite" href="https://arxiv.org/abs/1903.10210">Ba et al., 2020</a>). The test covers 21 captures of seven objects the network never saw, scored against 3D-scanner geometry.</p>
+        <p>DensePol gives the lowest mean normal error among the predicted inputs, at 23.40&deg;. Measured polarization gives 17.06&deg;. DeepSfP has no color images, so every method gets a grayscale input here, which makes this a transfer test across domains.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="results">
+          <caption>Surface normals from predicted polarization</caption>
+          <thead><tr><th scope="col">Polarization source</th><th scope="col">Mean&nbsp;&darr;</th><th scope="col">&le;10&deg;&nbsp;&uarr;</th><th scope="col">&le;30&deg;&nbsp;&uarr;</th></tr></thead>
+          <tbody>
+            <tr class="muted"><th scope="row">Measured polarization</th><td>17.06&deg;</td><td>34.8%</td><td>85.6%</td></tr>
+            <tr class="ours best"><th scope="row">DensePol (ours)</th><td>23.40&deg;</td><td>17.3%</td><td>73.3%</td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2607.21239">GenPolar</a></th><td>23.52&deg;</td><td>17.1%</td><td><b>73.7%</b></td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2111.06377">MAE ViT-L</a></th><td>24.80&deg;</td><td>13.9%</td><td>70.2%</td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2106.03106">Uformer-T</a></th><td>25.26&deg;</td><td>14.7%</td><td>69.2%</td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2111.09881">Restormer</a></th><td>25.80&deg;</td><td>14.0%</td><td>66.3%</td></tr>
+            <tr><th scope="row"><a class="cite" href="https://arxiv.org/abs/2507.17268">PolarAnything</a></th><td>30.67&deg;</td><td>8.5%</td><td>51.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figure class="fig fig-wide">
+      <a href="static/images/normals.jpg"><img src="static/images/normals.jpg" width="2200" height="592" loading="lazy" alt="Surface normals of a held-out vase, indoors and in outdoor sun. Columns show the grayscale input, scanner ground truth, and normals from DensePol, GenPolar, MAE ViT-L and PolarAnything."></a>
+      <figcaption>One held-out object indoors and in sunlight. Color encodes the normal direction, and black is background outside the scanner mask.</figcaption>
+    </figure>
+
+  </section>
+
+  <!-- ============================== GET STARTED ============================== -->
+  <section class="band" id="start">
+    <div class="wrap">
+      <h2>Get started</h2>
+      <div class="cards">
+        <a class="card" href="https://github.com/SLU-AIRLab/DensePol/releases/tag/dataset-v1.0">
+          <span class="card-kicker">Dataset v1.0</span>
+          <span class="card-title">2,018 image pairs</span>
+          <span class="card-body">About 11.7&nbsp;GB. The raw 180-angle sweeps behind them are about 367&nbsp;GB.</span>
+        </a>
+        <a class="card" href="https://github.com/SLU-AIRLab/DensePol/releases/tag/v1.0.0">
+          <span class="card-kicker">Weights v1.0.0</span>
+          <span class="card-title">Stage I and Stage II</span>
+          <span class="card-body">Fine-tuned from Stable Diffusion 2.1 and released under the CreativeML Open RAIL++-M License.</span>
+        </a>
+        <a class="card" href="https://github.com/SLU-AIRLab/DensePol">
+          <span class="card-kicker">Code</span>
+          <span class="card-title">Training and evaluation code</span>
+          <span class="card-body">MIT License. Includes the tools to fit polarization from raw sweeps.</span>
+        </a>
+      </div>
+
+      <div class="code-grid">
+        <div>
+          <h3>Run the model</h3>
+          <pre><code>git clone https://github.com/SLU-AIRLab/DensePol.git
+cd DensePol
+pip install -r requirements.txt
+
+# Needs a CUDA GPU. Download the SD2.1 base weights and the
+# DensePol checkpoints first, as the README explains.
+export BASE_MODEL=/path/to/stable-diffusion-2-1-base
+bash scripts/predict.sh examples/train_sample/RGB outputs/demo</code></pre>
+        </div>
+        <div>
+          <h3>Read a polarization file</h3>
+          <pre><code>import cv2
+import numpy as np
+
+# red = DoLP, green = (cos 2&phi; + 1) / 2, blue = (sin 2&phi; + 1) / 2
+bgr = cv2.imread("Polarized_encoded/example.png").astype(np.float32) / 255
+dolp = bgr[..., 2]
+cos2, sin2 = 2 * bgr[..., 1] - 1, 2 * bgr[..., 0] - 1
+aolp = (0.5 * np.arctan2(sin2, cos2)) % np.pi  # radians</code></pre>
+        </div>
+      </div>
+      <p class="note">The <a href="https://github.com/SLU-AIRLab/DensePol#readme">README</a> covers the full setup, and the <a href="https://github.com/SLU-AIRLab/DensePol/blob/main/docs/DATASET.md">dataset card</a> explains the splits and encoding.</p>
+    </div>
+  </section>
+
+  <!-- ============================== CITATION ============================== -->
+  <section class="wrap" id="citation">
+    <h2>Citation</h2>
+    <div class="bibtex">
+      <button type="button" class="copy" id="copy-bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copy</span>
+      </button>
+<pre><code id="bibtex">@inproceedings{sangani2027densepol,
+  title     = {DensePol: Dense-Angle Polarization Dataset for Learning-Based Polarimetric Vision},
+  author    = {Sangani, Param and Moori, Ahmad and Blasch, Erik and Seetharaman, Guna and AliAkbarpour, Hadi},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</code></pre>
+    </div>
+
+    <h2 class="ack-title">Acknowledgments</h2>
+    <p class="ack">This work was supported by the Air Force Office of Scientific Research under award FA9550-22-1-0406. It used the TGI RAILs compute and data resources, supported by the National Science Foundation (Award OAC-2232860) and the Taylor Geospatial Institute.</p>
+  </section>
+
+  <!-- ============================== REFERENCES ============================== -->
+  <section class="wrap" id="references">
+    <h2>References</h2>
+    <ul class="refs">
+      <li>M. D. A. B. Abdul Rahman, Y. Monno, M. Tanaka and M. Okutomi. Polarization denoising and demosaicking: Dataset and baseline method. <em>ICIP</em>, 2025. <a href="https://arxiv.org/abs/2509.10098">arXiv:2509.10098</a></li>
+      <li>Y. Ba, A. Gilbert, F. Wang, et al. Deep shape from polarization. <em>ECCV</em>, 2020. <a href="https://arxiv.org/abs/1903.10210">arXiv:1903.10210</a></li>
+      <li>K. He, X. Chen, S. Xie, et al. Masked autoencoders are scalable vision learners. <em>CVPR</em>, 2022. <a href="https://arxiv.org/abs/2111.06377">arXiv:2111.06377</a></li>
+      <li>I. Hwang, K. Choi, H. Ha and M. H. Kim. Benchmarking burst super-resolution for polarization images: Noise dataset and analysis. <em>ICCV</em>, 2025. <a href="https://arxiv.org/abs/2503.18705">arXiv:2503.18705</a></li>
+      <li>W. Jakob, S. Speierer, N. Roussel, et al. Mitsuba 3 renderer. 2022. <a href="https://mitsuba-renderer.org">mitsuba-renderer.org</a></li>
+      <li>Y. Jeon, E. Choi, Y. Kim, et al. Spectral and polarization vision: Spectro-polarimetric real-world dataset. <em>CVPR</em>, 2024. <a href="https://arxiv.org/abs/2311.17396">arXiv:2311.17396</a></li>
+      <li>T. Kurita, Y. Kondo, L. Sun and Y. Moriuchi. Simultaneous acquisition of high quality RGB image and polarization information using a sparse polarization sensor. <em>WACV</em>, 2023. <a href="https://arxiv.org/abs/2209.13106">arXiv:2209.13106</a></li>
+      <li>B. Lin, Z. Yuan and T. Chen. RGB-to-polarization estimation: A new task and benchmark study. <em>NeurIPS Datasets and Benchmarks Track</em>, 2025. <a href="https://arxiv.org/abs/2505.13050">arXiv:2505.13050</a></li>
+      <li>J. Liu, J. Duan, Y. Hao, et al. Polarization image demosaicing and RGB image enhancement for a color polarization sparse focal plane array. <em>Optics Express</em> 31(14):23475&ndash;23490, 2023. <a href="https://doi.org/10.1364/OE.494836">doi:10.1364/OE.494836</a></li>
+      <li>Y. Luo, C. Li, Y. Feng, et al. Stokes-informed diffusion for robust linear polarization estimation. <em>arXiv preprint</em>, 2026. <a href="https://arxiv.org/abs/2607.21239">arXiv:2607.21239</a></li>
+      <li>M. Morimatsu, Y. Monno, M. Tanaka and M. Okutomi. Monochrome and color polarization demosaicking using edge-aware residual interpolation. <em>ICIP</em>, 2020. <a href="https://doi.org/10.1109/ICIP40778.2020.9191085">doi:10.1109/ICIP40778.2020.9191085</a></li>
+      <li>M. Oquab, T. Darcet, T. Moutakanni, et al. DINOv2: Learning robust visual features without supervision. <em>TMLR</em>, 2024. <a href="https://arxiv.org/abs/2304.07193">arXiv:2304.07193</a></li>
+      <li>S. Qiu, Q. Fu, C. Wang and W. Heidrich. Polarization demosaicking for monochrome and color polarization focal plane arrays. <em>Vision, Modeling and Visualization</em>, 2019. <a href="https://doi.org/10.2312/vmv.20191325">doi:10.2312/vmv.20191325</a></li>
+      <li>B. M. Ratliff, C. F. LaCasse and J. S. Tyo. Interpolation strategies for reducing IFOV artifacts in microgrid polarimeter imagery. <em>Optics Express</em> 17(11):9112&ndash;9125, 2009. <a href="https://doi.org/10.1364/OE.17.009112">doi:10.1364/OE.17.009112</a></li>
+      <li>R. Rombach, A. Blattmann, D. Lorenz, P. Esser and B. Ommer. High-resolution image synthesis with latent diffusion models. <em>CVPR</em>, 2022. <a href="https://arxiv.org/abs/2112.10752">arXiv:2112.10752</a></li>
+      <li>J. S. Tyo, D. L. Goldstein, D. B. Chenault and J. A. Shaw. Review of passive imaging polarimetry for remote sensing applications. <em>Applied Optics</em> 45(22):5453&ndash;5469, 2006. <a href="https://doi.org/10.1364/AO.45.005453">doi:10.1364/AO.45.005453</a></li>
+      <li>Z. Wang, X. Cun, J. Bao, et al. Uformer: A general U-shaped transformer for image restoration. <em>CVPR</em>, 2022. <a href="https://arxiv.org/abs/2106.03106">arXiv:2106.03106</a></li>
+      <li>S. Wen, Y. Zheng and F. Lu. A sparse representation based joint demosaicing method for single-chip polarized color sensor. <em>IEEE Transactions on Image Processing</em> 30:4171&ndash;4182, 2021. <a href="https://arxiv.org/abs/1912.07308">arXiv:1912.07308</a></li>
+      <li>L. B. Wolff. Polarization vision: A new sensory approach to image understanding. <em>Image and Vision Computing</em> 15(2):81&ndash;93, 1997. <a href="https://doi.org/10.1016/S0262-8856(96)01123-7">doi:10.1016/S0262-8856(96)01123-7</a></li>
+      <li>C. Xia, C. Jia, M. Luo, et al. D&sup3;-Predictor: Noise-free deterministic diffusion for dense prediction. <em>arXiv preprint</em>, 2025. <a href="https://arxiv.org/abs/2512.07062">arXiv:2512.07062</a></li>
+      <li>M. Yao, M. Wang, K.-M. Tam, et al. PolarFree: Polarization-based reflection-free imaging. <em>CVPR</em>, 2025. <a href="https://arxiv.org/abs/2503.18055">arXiv:2503.18055</a></li>
+      <li>S. W. Zamir, A. Arora, S. Khan, et al. Restormer: Efficient transformer for high-resolution image restoration. <em>CVPR</em>, 2022. <a href="https://arxiv.org/abs/2111.09881">arXiv:2111.09881</a></li>
+      <li>J. Zhang, H. Luo, B. Hui and Z. Chang. Image interpolation for division of focal plane polarimeters with intensity correlation. <em>Optics Express</em> 24(18):20799&ndash;20807, 2016. <a href="https://doi.org/10.1364/OE.24.020799">doi:10.1364/OE.24.020799</a></li>
+      <li>K. Zhang, Y. Lyu, H. Guo, et al. PolarAnything: Diffusion-based polarimetric image synthesis. <em>ICCV</em>, 2025. <a href="https://arxiv.org/abs/2507.17268">arXiv:2507.17268</a></li>
+      <li>S. Zhou, C. Zhou, Y. Lyu, et al. PIDSR: Complementary polarized image demosaicing and super-resolution. <em>CVPR</em>, 2025. <a href="https://arxiv.org/abs/2504.07758">arXiv:2504.07758</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="hue-rule" aria-hidden="true"></div>
+  <p>DensePol &middot; WACV 2027 &middot; <a href="https://github.com/SLU-AIRLab/DensePol">github.com/SLU-AIRLab/DensePol</a></p>
+</footer>
+
+<script src="static/js/main.js?v=9" defer></script>
+<script src="static/js/sweep.js?v=4" defer></script>
+<script src="static/js/edge.js?v=5" defer></script>
+</body>
+</html>
