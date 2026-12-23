@@ -25,7 +25,7 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.09359">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e0484f'/%3E%3Cstop offset='.5' stop-color='%2346b37a'/%3E%3Cstop offset='1' stop-color='%234f63d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cline x1='6' y1='26' x2='26' y2='6' stroke='%2314161a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="static/css/style.css?v=9">
+  <link rel="stylesheet" href="static/css/style.css?v=10">
 </head>
 <body>
 
@@ -78,6 +78,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         PDF
       </a>
+      <a class="btn" href="https://www.youtube.com/watch?v=oX5755Lz2ro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15"/></svg>
+        Video
+      </a>
       <a class="btn" href="https://github.com/SLU-AIRLab/DensePol">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
         Code
@@ -118,6 +122,15 @@
       <h2>Abstract</h2>
       <p class="abstract">Polarimetric vision is gaining increasing attention because it provides physical cues about scene shape, material, and reflection that are difficult to recover from RGB alone. Recent work has therefore explored predicting polarization directly from conventional RGB images; however, the fidelity of these methods strongly depends on the polarization supervision used for training. Most existing datasets rely on Division-of-Focal-Plane (DoFP) cameras with four spatially interleaved analyzer orientations, which provide limited angular redundancy and introduce interpolation and instantaneous-field-of-view errors. We introduce DensePol, a high-redundancy RGB&ndash;polarization dataset based on Division-of-Time (DoT) acquisition, capturing 180 full-resolution analyzer orientations at 1&deg; intervals. DensePol contains 2,018 paired RGB&ndash;polarization images with the angular measurements and fitting residuals retained. Dense angular sampling substantially improves polarization stability, reducing AoLP deviation from 13.36&deg; to 2.21&deg;. We further introduce a deterministic diffusion-based RGB-to-polarization framework with cyclic AoLP representation and a local DoLP refiner. Experiments demonstrate improved polarization prediction and downstream surface-normal estimation.</p>
     </div>
+  </section>
+
+  <!-- ============================== VIDEO ============================== -->
+  <section class="wrap" id="video">
+    <h2>Watch the talk</h2>
+    <figure class="fig fig-lg">
+      <iframe class="video" src="https://www.youtube-nocookie.com/embed/oX5755Lz2ro" title="DensePol talk for WACV 2027 on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>Our 4-minute talk for WACV 2027. <a class="inline" href="https://www.youtube.com/watch?v=oX5755Lz2ro">Watch on YouTube</a></figcaption>
+    </figure>
   </section>
 
   <!-- ============================== VIEWER ============================== -->
